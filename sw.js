@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-calc-v25-cache';
+const CACHE_NAME = 'solar-calc-v23-cache';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const urlsToCache = [
@@ -56,12 +56,12 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    event.respondWith(
+    if (event.request.mode === 'navigate') { event.respondWith(caches.match('/index.html', { ignoreSearch: true }).then((cached) => { const net = fetch(event.request).then((res) => { if (res && res.status === 200) { const clone = res.clone(); caches.open(CACHE_NAME).then((c) => c.put('/index.html', clone)); } return res; }).catch(() => cached); return cached || net; })); return; } event.respondWith(
         new Promise((resolve) => {
             let isTimedOut = false;
 
             // مؤقت المهلة (3 ثوانٍ)
-            const timeoutId = setTimeout(() => {
+            const timeoutId = setTimeout(() => { if (isTimedOut) return;
                 isTimedOut = true;
                 caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
                     if (cachedResponse) {

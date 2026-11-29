@@ -928,8 +928,8 @@
 
         <!-- الأزرار المحدثة بتصميم مطابق للصورة الاحترافية -->
         <div class="actions-wrapper">
-            <a href="index.html" class="btn-custom-primary ar-only">⚡ الانتقال إلى حاسبة الطاقة الشمسية الذكية</a>
-            <a href="index.html" class="btn-custom-primary en-only">⚡ Go to Smart Solar Calculator</a>
+            <a href="index.html" onclick="if(window.history.length > 1 && document.referrer){ window.history.back(); return false; }" class="btn-custom-primary ar-only">⚡ الانتقال إلى حاسبة الطاقة الشمسية الذكية</a>
+            <a href="index.html" onclick="if(window.history.length > 1 && document.referrer){ window.history.back(); return false; }" class="btn-custom-primary en-only">⚡ Go to Smart Solar Calculator</a>
             
             <a href="manual.pdf" download class="btn-custom-secondary ar-only">📥 تحميل نسخة الدليل المطبوعة (PDF)</a>
             <a href="manual.pdf" download class="btn-custom-secondary en-only">📥 Download PDF Manual</a>
