@@ -630,6 +630,89 @@
                             </div>
                         </div>
 
+                    </div>
+
+                    <div class="section" id="appliancesSectionWrapper">
+                        <div class="section-title">
+                            <div class="title-text" data-i18n="devicesList">📋 جدول حصر أحمال الأجهزة:</div>
+                            <div class="device-counter" id="deviceCounter"></div>
+                        </div>
+                        
+                        <div id="ent-override-msg" class="ent-mode-msg" style="display: none;" data-i18n="entModeActive">
+                            تم تفعيل وضع المشاريع الكبيرة (بناءً على الاستهلاك الكلي اليومي وساعات التشغيل).<br>تم إيقاف جدول الأجهزة مؤقتاً لمنع ازدواجية الحسابات.
+                        </div>
+
+                        <div id="appliancesList" aria-live="polite"></div>
+                        
+                        <div id="printAppliancesTableWrapper" style="display: none;">
+                            <table class="print-devices-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th data-i18n="devNamePh">اسم الجهاز</th>
+                                        <th data-i18n="printColWatts">القدرة (W)</th>
+                                        <th data-i18n="printColSurge">الإقلاع (W)</th>
+                                        <th data-i18n="qty">العدد</th>
+                                        <th data-i18n="printColDuty">التشغيل</th>
+                                        <th data-i18n="printColDay">نهاراً</th>
+                                        <th data-i18n="printColNight">ليلاً</th>
+                                        <th data-i18n="printColTotal">الإجمالي (Wh)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="printAppliancesTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <button class="btn btn-add" id="add-device-btn" onclick="addDevice()" data-i18n="addDevice">+ إضافة جهاز جـديد</button>
+                    </div>
+
+                    <div class="section" id="optionalSettingsSection">
+                        <!-- 3. إعدادات المنظومات الكبيرة والمشاريع التجارية -->
+                        <div class="enterprise-accordion" id="enterpriseAccordion" style="margin-top: 0;">
+                            <div class="enterprise-accordion-header" onclick="toggleEnterpriseAccordion()">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                    <span data-i18n="enterpriseTitle">🏭 إعدادات المنظومات الكبيرة والمشاريع التجارية</span>
+                                </div>
+                                <span class="enterprise-icon">▼</span>
+                            </div>
+                            <div class="enterprise-accordion-body">
+                                <div class="hybrid-hint" data-i18n="enterpriseHint">مخصصة للمشاريع التجارية، المصانع، والمباني الكبيرة لتحديد حجم المنظومة فوراً:</div>
+                                
+                                <div class="grid-inputs">
+                                    <div class="input-group">
+                                        <label data-i18n="systemTypeLabel">نوع النظام الكهربائي:</label>
+                                        <div class="custom-select-wrapper">
+                                            <div class="custom-select-display" onclick="toggleDropdown('sysTypeDropdown')">
+                                                <span id="sysTypeDisplay" data-i18n="singlePhaseOpt">أحادي الطور (Single-Phase)</span>
+                                                <span>▼</span>
+                                            </div>
+                                            <div class="custom-select-options" id="sysTypeDropdown">
+                                                <div class="custom-option" onclick="selectGlobalOption('enterpriseSystemType', 'single', 'singlePhaseOpt', 'sysTypeDisplay', 'sysTypeDropdown')" data-i18n="singlePhaseOpt">أحادي الطور (Single-Phase)</div>
+                                                <div class="custom-option" onclick="selectGlobalOption('enterpriseSystemType', 'three48', 'three48Opt', 'sysTypeDisplay', 'sysTypeDropdown')" data-i18n="three48Opt">ثلاثي الأطوار 48فولت (48V 3-Phase)</div>
+                                                <div class="custom-option" onclick="selectGlobalOption('enterpriseSystemType', 'hv', 'hvOpt', 'sysTypeDisplay', 'sysTypeDropdown')" data-i18n="hvOpt">جهد عالي 160V-800V (High Voltage HV)</div>
+                                            </div>
+                                            <input type="hidden" id="enterpriseSystemType" value="single">
+                                        </div>
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label data-i18n="entDailyKwhLabel">إجمالي الاستهلاك اليومي (kWh):</label>
+                                        <input type="text" inputmode="decimal" id="enterpriseDailyKwh" placeholder="مثال 50 كيلو واط" lang="en">
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label data-i18n="entHoursDayLabel">عدد الساعات نهاراً:</label>
+                                        <input type="text" inputmode="decimal" id="enterpriseHoursDay" placeholder="10" lang="en">
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label data-i18n="entHoursNightLabel">عدد الساعات ليلاً:</label>
+                                        <input type="text" inputmode="decimal" id="enterpriseHoursNight" placeholder="5" lang="en">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- 1. النظام الهجين -->
                         <div class="hybrid-accordion" id="hybridAccordion">
                             <div class="hybrid-accordion-header" onclick="toggleHybridAccordion()">
@@ -699,87 +782,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        <!-- 3. إعدادات المنظومات الكبيرة والمشاريع التجارية -->
-                        <div class="enterprise-accordion" id="enterpriseAccordion">
-                            <div class="enterprise-accordion-header" onclick="toggleEnterpriseAccordion()">
-                                <div style="display: flex; align-items: center; gap: 8px;">
-                                    <span data-i18n="enterpriseTitle">🏭 إعدادات المنظومات الكبيرة والمشاريع التجارية</span>
-                                </div>
-                                <span class="enterprise-icon">▼</span>
-                            </div>
-                            <div class="enterprise-accordion-body">
-                                <div class="hybrid-hint" data-i18n="enterpriseHint">مخصصة للمشاريع التجارية، المصانع، والمباني الكبيرة لتحديد حجم المنظومة فوراً:</div>
-                                
-                                <div class="grid-inputs">
-                                    <div class="input-group">
-                                        <label data-i18n="systemTypeLabel">نوع النظام الكهربائي:</label>
-                                        <div class="custom-select-wrapper">
-                                            <div class="custom-select-display" onclick="toggleDropdown('sysTypeDropdown')">
-                                                <span id="sysTypeDisplay" data-i18n="singlePhaseOpt">أحادي الطور (Single-Phase)</span>
-                                                <span>▼</span>
-                                            </div>
-                                            <div class="custom-select-options" id="sysTypeDropdown">
-                                                <div class="custom-option" onclick="selectGlobalOption('enterpriseSystemType', 'single', 'singlePhaseOpt', 'sysTypeDisplay', 'sysTypeDropdown')" data-i18n="singlePhaseOpt">أحادي الطور (Single-Phase)</div>
-                                                <div class="custom-option" onclick="selectGlobalOption('enterpriseSystemType', 'three48', 'three48Opt', 'sysTypeDisplay', 'sysTypeDropdown')" data-i18n="three48Opt">ثلاثي الأطوار 48فولت (48V 3-Phase)</div>
-                                                <div class="custom-option" onclick="selectGlobalOption('enterpriseSystemType', 'hv', 'hvOpt', 'sysTypeDisplay', 'sysTypeDropdown')" data-i18n="hvOpt">جهد عالي 160V-800V (High Voltage HV)</div>
-                                            </div>
-                                            <input type="hidden" id="enterpriseSystemType" value="single">
-                                        </div>
-                                    </div>
-
-                                    <div class="input-group">
-                                        <label data-i18n="entDailyKwhLabel">إجمالي الاستهلاك اليومي (kWh):</label>
-                                        <input type="text" inputmode="decimal" id="enterpriseDailyKwh" placeholder="مثال 50 كيلو واط" lang="en">
-                                    </div>
-
-                                    <div class="input-group">
-                                        <label data-i18n="entHoursDayLabel">عدد الساعات نهاراً:</label>
-                                        <input type="text" inputmode="decimal" id="enterpriseHoursDay" placeholder="10" lang="en">
-                                    </div>
-
-                                    <div class="input-group">
-                                        <label data-i18n="entHoursNightLabel">عدد الساعات ليلاً:</label>
-                                        <input type="text" inputmode="decimal" id="enterpriseHoursNight" placeholder="5" lang="en">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <div class="section" id="appliancesSectionWrapper">
-                        <div class="section-title">
-                            <div class="title-text" data-i18n="devicesList">📋 جدول حصر أحمال الأجهزة:</div>
-                            <div class="device-counter" id="deviceCounter"></div>
-                        </div>
-                        
-                        <div id="ent-override-msg" class="ent-mode-msg" style="display: none;" data-i18n="entModeActive">
-                            تم تفعيل وضع المشاريع الكبيرة (بناءً على الاستهلاك الكلي اليومي وساعات التشغيل).<br>تم إيقاف جدول الأجهزة مؤقتاً لمنع ازدواجية الحسابات.
-                        </div>
-
-                        <div id="appliancesList" aria-live="polite"></div>
-                        
-                        <div id="printAppliancesTableWrapper" style="display: none;">
-                            <table class="print-devices-table">
-                                <thead>
-                                    <tr>
-                                        <th>#</th>
-                                        <th data-i18n="devNamePh">اسم الجهاز</th>
-                                        <th data-i18n="printColWatts">القدرة (W)</th>
-                                        <th data-i18n="printColSurge">الإقلاع (W)</th>
-                                        <th data-i18n="qty">العدد</th>
-                                        <th data-i18n="printColDuty">التشغيل</th>
-                                        <th data-i18n="printColDay">نهاراً</th>
-                                        <th data-i18n="printColNight">ليلاً</th>
-                                        <th data-i18n="printColTotal">الإجمالي (Wh)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="printAppliancesTableBody"></tbody>
-                            </table>
-                        </div>
-
-                        <button class="btn btn-add" id="add-device-btn" onclick="addDevice()" data-i18n="addDevice">+ إضافة جهاز جـديد</button>
                     </div>
 
                     <div class="section">
@@ -958,7 +960,7 @@
 <script>
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=update33').catch(err => {});
+        navigator.serviceWorker.register('/sw.js?v=update34').catch(err => {});
     });
 }
 
