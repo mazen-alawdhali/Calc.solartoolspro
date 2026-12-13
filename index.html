@@ -269,7 +269,7 @@
 
         @media screen and (max-width: 360px) { label, .input-group label { font-size: 9.5px; letter-spacing: -0.2px; } .input-group label { display: flex; align-items: center; gap: 2px; } } @media print {
             @page { size: A4 portrait; margin: 10mm 15mm 15mm 15mm; }
-            body, html { display: block !important; background-color: white !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; height: auto !important; overflow: visible !important; font-size: 12pt !important; }
+            body, html { color-scheme: light !important; display: block !important; background-color: white !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; height: auto !important; overflow: visible !important; font-size: 12pt !important; }
             .main-table { width: 100% !important; max-width: 100% !important; border: none !important; margin: 0 !important; display: table !important; }
             thead { display: table-header-group !important; }
             tfoot { display: table-footer-group !important; }
@@ -329,9 +329,9 @@
             #printAppliancesTableWrapper { display: block !important; width: 100%; margin-top: 10pt; page-break-inside: auto; }
             .print-devices-table { width: 100%; border-collapse: collapse; font-size: 10pt; text-align: center; color: #000; direction: rtl; }
             html[dir="ltr"] .print-devices-table { direction: ltr; }
-            .print-devices-table th { background-color: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; padding: 8px 6px !important; font-weight: bold; color: #000000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .print-devices-table td { border: 1px solid #cbd5e1 !important; padding: 6px !important; }
-            .print-devices-table tr:nth-child(even) td { background-color: #f8fafc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-devices-table th { background-color: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; padding: 8px 6px !important; font-weight: bold; color: #000000 !important; }
+            .print-devices-table td { background-color: #ffffff !important; color: #000000 !important; border: 1px solid #cbd5e1 !important; padding: 6px !important; }
+            .print-devices-table tr:nth-child(even) td { background-color: #f8fafc !important; color: #000000 !important; }
             
             .appliance-item { 
                 display: flex !important; 
@@ -960,7 +960,7 @@
 <script>
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=update33').catch(err => {});
+        navigator.serviceWorker.register('/sw.js?v=update36').catch(err => {});
     });
 }
 
