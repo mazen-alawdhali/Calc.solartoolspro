@@ -1,4 +1,4 @@
-const CACHE_NAME = 'solar-calc-v39-cache';
+const CACHE_NAME = 'solar-calc-v40-cache';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const urlsToCache = [
