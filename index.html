@@ -960,7 +960,7 @@
 <script>
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=update37').catch(err => {});
+        navigator.serviceWorker.register('/sw.js?v=update38').catch(err => {});
     });
 }
 
@@ -1077,7 +1077,7 @@ if ('serviceWorker' in navigator) {
             copyright: 'جميع الحقوق محفوظة &copy; 2026 لـ<br><span class="author-name">حاسبة الطاقة الشمسية الذكية</span>',
             tagline: 'تطبيق حاسبة الطاقة الشمسية الذكية',
             goldEdition: 'الإصدار الذهبي',
-            devNamePh: "اسم الجهاز", delBtn: "حذف", syncCb: "تزامن",
+            devNamePh: "اسم الجهاز", delBtn: "حذف", syncCb: "تزامن", syncHint: "(لإقلاع الإنفرتر فقط؛ لا يخصم من الطاقة الكلية)",
             contW: "القدرة المستمرة (واط):", contWPh: "للبطارية والألواح",
             surgeW: "قدرة الإقلاع (أجهزة ثقيلة):", surgeWPh: "لحساب سعة الإنفرتر",
             qty: "العدد:", duty: "نسبة التشغيل (% Duty):", dutyGuideTitle: "دليل نسبة التشغيل (Duty Cycle)", dutyGuideMsg: "● 100%: أحمال مستمرة (إضاءة، شاشات، أو مكيف إنفرتر بوضع توفير الطاقة).<br>● 70%: أحمال تقليدية بثرموستات (مكيف عادي، ثلاجة، سخان ماء).<br>● 50%: أجهزة إنفرتر حديثة بالوضع الطبيعي، أو كاوية بخار.<br>● 30%: أحمال متقطعة (مضخات، غسالات).<br><br><b>ملاحظة:</b> اترك خانة قدرة الإقلاع فارغة لأجهزة الإنفرتر والأحمال الحرارية (كاوية، سخان، غلاية).",
@@ -1177,7 +1177,7 @@ if ('serviceWorker' in navigator) {
             copyright: 'All Rights Reserved &copy; 2026 for<br><span class="author-name">Smart Solar Energy Calculator</span>',
             tagline: 'Smart Solar Energy Calculator App',
             goldEdition: 'Gold Edition',
-            devNamePh: "Appliance Name", delBtn: "Delete", syncCb: "Sync",
+            devNamePh: "Appliance Name", delBtn: "Delete", syncCb: "Sync", syncHint: "(Inverter surge only; no total-energy cut)",
             contW: "Continuous Power (W):", contWPh: "For Battery/Panels",
             surgeW: "Surge Power (Heavy):", surgeWPh: "For Inverter Capacity Calculation Only",
             qty: "Quantity:", duty: "Duty Cycle (%):", dutyGuideTitle: "Duty Cycle Guide", dutyGuideMsg: "● 100%: Continuous loads (Lights, TVs, or Inverter AC in Eco mode).<br>● 70%: Standard thermostatted loads (Standard AC, Fridge, Water Heater).<br>● 50%: Modern inverter devices in normal mode, or Steam Iron.<br>● 30%: Intermittent loads (Pumps, Washers).<br><br><b>Note:</b> Leave surge power blank for inverter devices and thermal loads (iron, heater, kettle).",
@@ -1667,10 +1667,10 @@ if ('serviceWorker' in navigator) {
                     <input type="text" class="device-name-input" placeholder="${t.devNamePh}" value="${window.escapeHTML(app.name)||''}" oninput="updateApplianceProperty(${i},'name',this.value)">
                     <div class="controls-wrapper">
                         <button class="btn-delete" onclick="deleteDevice(${i})">${t.delBtn}</button>
-                        <label class="checkbox-container"><input type="checkbox" ${app.sync?'checked':''} onchange="updateApplianceProperty(${i},'sync',this.checked)"> ${t.syncCb}</label>
+
                     </div>
                 </div>
-                <div class="grid-inputs">
+<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.25); border-radius:10px; padding:8px 10px; margin-bottom:10px; text-align:start;"><label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-size:12.5px; font-weight:700; color:#e2e8f0; white-space:nowrap;"><input type="checkbox" style="width:16px; height:16px; flex:0 0 16px; margin:0; accent-color:#10b981;" ${app.sync?'checked':''} onchange="updateApplianceProperty(${i},'sync',this.checked)"> ${t.syncCb}</label><span style="font-size:11.5px; color:#94a3b8; font-weight:500; line-height:1.45;">${t.syncHint}</span></div>                <div class="grid-inputs">
                     <div class="input-group"><label>${t.contW}</label><input type="text" inputmode="numeric" lang="en" placeholder="${t.contWPh}" value="${app.watts||''}" oninput="updateApplianceProperty(${i},'watts',this.value, this)"></div>
                     <div class="input-group"><label>${t.surgeW}</label><input type="text" inputmode="numeric" lang="en" placeholder="${t.surgeWPh}" value="${app.surgeWatts||''}" oninput="updateApplianceProperty(${i},'surgeWatts',this.value, this)"></div>
                     <div class="input-group"><label>${t.qty}</label><input type="text" inputmode="numeric" lang="en" value="${app.count||1}" oninput="updateApplianceProperty(${i},'count',this.value, this)"></div>
