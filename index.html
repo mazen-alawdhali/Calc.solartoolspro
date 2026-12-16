@@ -960,7 +960,7 @@
 <script>
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=update40').catch(err => {});
+        navigator.serviceWorker.register('/sw.js?v=update41').catch(err => {});
     });
 }
 
@@ -2174,7 +2174,7 @@ if ('serviceWorker' in navigator) {
             mpptDisplay += `<div class="engineering-alert" style="margin-top: 10px; font-size: 12.5px; line-height: 1.65; direction: ${window.currentLang === 'en' ? 'ltr' : 'rtl'};">⚠️ ${t.mpptAlert1} <strong dir="ltr" style="display:inline-block;">${Math.ceil(mpptCurrent/limit).toLocaleString("en-US")}</strong> ${t.mpptAlert2} <strong dir="ltr" style="display:inline-block;">${limit}A</strong> ${t.mpptAlert3}.</div>`;
         }
         
-        const _estBattWh = (battKwh * effectiveSysVolt > 0) ? (totalRacks * standardRackKwh) * 1000 : 0; const _isMinBatt = (!isDayOnlyLoad && totalDailyWh > 0 && _estBattWh > 0 && dayOutageWh > 0 && ((_estBattWh * dodValue) < (nightOutageWh + dayOutageWh))); const _battAlertHtml = `<div class="engineering-alert" dir="${window.currentLang === 'en' ? 'ltr' : 'rtl'}" style="direction:${window.currentLang === 'en' ? 'ltr' : 'rtl'} !important;unicode-bidi:isolate;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;font-size:12px;font-weight:500;line-height:1.65;text-align:${window.currentLang === 'en' ? 'left' : 'right'} !important;background:rgba(245,158,11,0.1);border:1px solid #f59e0b;color:#e2e8f0;box-shadow:none;">${window.currentLang === 'en' ? '💡 <strong style="color:#f59e0b;">Recommendation:</strong> Battery capacity is calculated for nighttime loads only; optionally increasing capacity is recommended to cover daytime loads on cloudy days.' : '💡 <strong style="color:#f59e0b;">توصية إرشادية:</strong> سعة البطارية محسوبة للأحمال الليلية فقط؛ يُنصح بزيادة السعة اختيارياً لتغطية الأحمال النهارية في الأيام الغائمة.'}</div>`; const _dayBufferHtml = `<div class="engineering-alert" dir="${window.currentLang === 'en' ? 'ltr' : 'rtl'}" style="direction:${window.currentLang === 'en' ? 'ltr' : 'rtl'} !important;unicode-bidi:isolate;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;font-size:12px;font-weight:500;line-height:1.65;text-align:${window.currentLang === 'en' ? 'left' : 'right'} !important;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.45);color:#e2e8f0;box-shadow:none;">${window.currentLang === 'en' ? '💡 <strong style="color:#38bdf8;">Stability Buffer (Daytime Loads Only):</strong> Minimum battery capacity is sized for inverter voltage stability and brief cloud transients; optionally increase capacity for full cloudy-day backup.' : '💡 <strong style="color:#38bdf8;">سعة طوارئ واستقرار (أحمال نهارية فقط):</strong> تم احتساب الحد الأدنى للبطارية لضمان استقرار جهد الإنفرتر وتعويض مرور السحب العابرة؛ ويُنصح بزيادة السعة اختيارياً لتشغيل الأحمال في الأيام الغائمة.'}</div>`; let batteryBufferNote = (totalDailyWh > 0 && isDayOnlyLoad) ? _dayBufferHtml : (_isMinBatt ? _battAlertHtml : "");
+        let batteryBufferNote = (totalDailyWh > 0 && isDayOnlyLoad) ? `<span dir="${window.currentLang === 'ar' ? 'rtl' : 'ltr'}" style="display:block; width:100%; font-size:11.5px; color:#94a3b8; font-weight:normal; margin-top:2px; text-align:start; unicode-bidi:isolate;">${t.bufferNoteAr}</span>` : "";
 
         if(resTotalEnergyEl) resTotalEnergyEl.innerHTML = `<span dir="ltr" style="display:inline-block;">${formatWh(eTotal)}</span>${t.dayUnit}`;
         
