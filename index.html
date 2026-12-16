@@ -419,7 +419,7 @@
             
             .stdSize { background-color: transparent !important; color: #000000 !important; font-weight: bold !important; font-size: 12pt !important; border: 1px solid #000 !important; padding: 2px 6px !important; border-radius: 4px !important; }
             .engineering-alert { display: block !important; background: #fff5f5 !important; border: 2px solid #dc2626 !important; color: #000000 !important; box-shadow: none !important; margin-top: 10px !important; padding: 10px !important; border-radius: 8px !important; font-size: 12pt !important; text-align: start !important; page-break-inside: avoid !important; break-inside: avoid !important; } .engineering-alert span, .engineering-alert b, .engineering-alert strong { color: #000000 !important; }
-            .engineering-alert strong { color: #dc2626 !important; font-weight: bold !important; font-size: 13pt !important; }
+            .engineering-alert strong { color: #dc2626 !important; font-weight: bold !important; font-size: 13pt !important; } #resBatteryKwh .engineering-alert { background: #fffbeb !important; border: 1.5px solid #d97706 !important; color: #000000 !important; }
             
             #disclaimerCard { display: block !important; border: 1px solid #f59e0b !important; color: #000000 !important; background: #fffbe2 !important; page-break-inside: avoid !important; }
 
@@ -960,7 +960,7 @@
 <script>
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js?v=update38').catch(err => {});
+        navigator.serviceWorker.register('/sw.js?v=update39').catch(err => {});
     });
 }
 
@@ -2174,7 +2174,7 @@ if ('serviceWorker' in navigator) {
             mpptDisplay += `<div class="engineering-alert" style="margin-top: 10px; font-size: 12.5px; line-height: 1.65; direction: ${window.currentLang === 'en' ? 'ltr' : 'rtl'};">⚠️ ${t.mpptAlert1} <strong dir="ltr" style="display:inline-block;">${Math.ceil(mpptCurrent/limit).toLocaleString("en-US")}</strong> ${t.mpptAlert2} <strong dir="ltr" style="display:inline-block;">${limit}A</strong> ${t.mpptAlert3}.</div>`;
         }
         
-        const _estBattWh = (battKwh * effectiveSysVolt > 0) ? (totalRacks * standardRackKwh) * 1000 : 0; const _minBattWh = (isLeadAcid ? (1.20 * (sysVolt / 12)) : ((sysVolt === 12) ? 1.28 : 2.56)) * 1000; const _isMinBatt = (nightLoadWh > 0 && _estBattWh > 0 && _estBattWh <= _minBattWh + 1); let batteryBufferNote = (nightLoadWh === 0) ? `<br><span style="font-size:11px; color:#94a3b8; display:inline-block; margin-top:2px;">${t.bufferNoteAr}</span>` : (_isMinBatt ? `<div class="engineering-alert" dir="${window.currentLang === 'en' ? 'ltr' : 'rtl'}" style="margin-top:8px;font-size:12px;line-height:1.55;text-align:${window.currentLang === 'en' ? 'left' : 'right'};background:rgba(245,158,11,0.1);border:1px solid #f59e0b;color:#e2e8f0;box-shadow:none;">${window.currentLang === 'en' ? 'Note: Battery sizing defaults to your entered nighttime loads only and does not cover daytime loads during cloudy days. Upgrading battery capacity is recommended' : 'ملاحظة: سعة البطارية محسوبة افتراضياً لتغطية الأحمال الليلية المدخلة فقط، ولا تشمل تغطية الأحمال النهارية في الأيام الغائمة. يُنصح بترقية سعة البطارية'}</div>` : "");
+        const _estBattWh = (battKwh * effectiveSysVolt > 0) ? (totalRacks * standardRackKwh) * 1000 : 0; const _minBattWh = (isLeadAcid ? (1.20 * (sysVolt / 12)) : ((sysVolt === 12) ? 1.28 : 2.56)) * 1000; const _isMinBatt = (totalDailyWh > 0 && _estBattWh > 0 && dayOutageWh > 0 && ((_estBattWh * dodValue) < (nightOutageWh + dayOutageWh))); const _battAlertHtml = `<div class="engineering-alert" dir="${window.currentLang === 'en' ? 'ltr' : 'rtl'}" style="margin-top:8px;font-size:12px;line-height:1.55;text-align:${window.currentLang === 'en' ? 'left' : 'right'};background:rgba(245,158,11,0.1);border:1px solid #f59e0b;color:#e2e8f0;box-shadow:none;">${window.currentLang === 'en' ? 'Recommendation: Battery capacity is calculated for nighttime loads only; optionally increasing capacity is recommended for cloudy-day daytime coverage' : 'توصية إرشادية: سعة البطارية محسوبة للأحمال الليلية فقط؛ يُنصح بزيادة السعة اختيارياً لتغطية النهار في الأيام الغائمة'}</div>`; let batteryBufferNote = _isMinBatt ? _battAlertHtml : ((nightLoadWh === 0) ? `<br><span style="font-size:11px; color:#94a3b8; display:inline-block; margin-top:2px;">${t.bufferNoteAr}</span>` : "");
 
         if(resTotalEnergyEl) resTotalEnergyEl.innerHTML = `<span dir="ltr" style="display:inline-block;">${formatWh(eTotal)}</span>${t.dayUnit}`;
         
