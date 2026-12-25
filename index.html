@@ -1614,7 +1614,7 @@ if ('serviceWorker' in navigator) {
         
         updateAccordionStates();
         applyLanguage();
-        setTimeout(() => { window.updateVisitorCount(); }, 400); setTimeout(() => { checkAppVersion(); }, 800);
+        setTimeout(() => { window.updateVisitorCount(); }, 400); if (new URLSearchParams(window.location.search).has('apk_ver')) setTimeout(() => { checkAppVersion(); }, 800);
     };
 
     window.renderAppliances = function() {
